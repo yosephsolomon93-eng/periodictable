@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Display Multiple HTML Pages</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background: #222;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            background: #222;
+            padding: 10px 20px;
+            box-shadow: 0 2px 6px #111;
+        }
+        .menu-icon {
+            font-size: 2em;
+            cursor: pointer;
+            margin-right: 20px;
+            user-select: none;
+        }
+        .header-title {
+            font-size: 1.5em;
+            flex: 1;
+            text-align: left;
+        }
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -260px;
+            width: 250px;
+            height: 100%;
+            background: #333;
+            color: #fff;
+            padding-top: 60px;
+            box-shadow: 2px 0 12px #0008;
+            transition: left 0.3s;
+            z-index: 1000;
+        }
+        .sidebar.open {
+            left: 0;
+        }
+        .sidebar .menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .sidebar .menu-list li {
+            padding: 18px 24px;
+            border-bottom: 1px solid #444;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background 0.2s;
+        }
+        .sidebar .menu-list li:hover {
+            background: #444;
+            color: #c6f;
+        }
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.3);
+            z-index: 900;
+        }
+        .overlay.open {
+            display: block;
+        }
+        .content {
+            position: absolute;
+            top: 54px; /* height of header */
+            left: 0;
+            width: 100vw;
+            height: calc(100vh - 54px);
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+            background: #222;
+        }
+        .page-container {
+            width: 100vw;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background: #222;
+            border-radius: 0;
+            box-shadow: none;
+            overflow: hidden;
+        }
+        iframe {
+            width: 100vw;
+            height: 100%;
+            border: none;
+            background: #fff;
+            display: block;
+        }
+        @media (max-width: 700px) {
+            .header-title {
+                font-size: 1.1em;
+            }
+            .sidebar {
+                width: 180px;
+                padding-top: 54px;
+            }
+            .sidebar.open {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" style="height:54px">
+        <span class="menu-icon" id="menuBtn">&#9776;</span>
+        <span class="header-title">Display Multiple HTML Pages</span>
+    </div>
+    <div class="sidebar" id="sidebar">
+        <ul class="menu-list">
+            <li onclick="showPage('Actined.html'); closeSidebar()">Actined</li>
+            <li onclick="showPage('Alkaline Earth.html'); closeSidebar()">Alkaline Earth</li>
+            <li onclick="showPage('Alkaline metal.html'); closeSidebar()">Alkaline metal</li>
+            <li onclick="showPage('Transition Metal.html'); closeSidebar()">Transition Metal</li>
+            <li onclick="showPage('Basic Metal.html'); closeSidebar()">Basic Metal</li>
+            <li onclick="showPage('Semimetal.html'); closeSidebar()">Semimetal</li>
+            <li onclick="showPage('Nonmetal.html'); closeSidebar()">Nonmetal</li>
+            <li onclick="showPage('Halogen.html'); closeSidebar()">Halogen</li>
+            <li onclick="showPage('Noble Gas.html'); closeSidebar()">Noble Gas</li>
+            <li onclick="showPage('Lanthanide.html'); closeSidebar()">Lanthanide</li>
+            <li onclick="showPage('periodic table chart.html'); closeSidebar()">periodic table chart</li>
+        </ul>
+    </div>
+    <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+    <div class="content">
+        <div class="page-container">
+            <iframe id="pageFrame" src="" title="HTML Page"></iframe>
+        </div>
+    </div>
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const menuBtn = document.getElementById('menuBtn');
+
+        function openSidebar() {
+            sidebar.classList.add('open');
+            overlay.classList.add('open');
+        }
+        function closeSidebar() {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('open');
+        }
+        menuBtn.onclick = openSidebar;
+
+        function showPage(page) {
+            document.getElementById("pageFrame").src = page;
+        }
+        // Show the first page by default on load
+        window.onload = () => showPage('Actined.html');
+    </script>
+</body>
+</html>
